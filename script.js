@@ -75,7 +75,6 @@ const more = [
   { repo: "iptrail", title: "IPTrail", icon: "🛰️", lang: "Rust", release: true, desc: "Watches your public IP, logs every change and flags VPN, proxy, Tor and abuse-list hits. No accounts, no API keys." },
   { repo: "github-tracker", title: "Akulav Tracker", icon: "📊", lang: "Rust", release: true, desc: "Every GitHub repository you own at a glance: commits, streaks, a contribution calendar, and which repos need you." },
   { repo: "fleetview", title: "FleetView", icon: "🖧", lang: "Rust", release: true, desc: "Manage a fleet of Windows PCs on your LAN with no cloud and no server: live telemetry, silent installs, PowerShell as admin and visible screen views." },
-  { repo: "ecancelarie", title: "e-Management ANSC", icon: "🗂️", lang: "JavaScript", desc: "An internal document-management web app for a public agency: chained signing, org chart, audit log and full backups." },
 ];
 
 // ---------- render ----------
