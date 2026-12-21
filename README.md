@@ -9,7 +9,9 @@
 No frameworks. No build step. No trackers. Plain HTML, CSS and JavaScript, published straight from `main`.
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fakulav.github.io&style=for-the-badge&label=akulav.github.io&color=7c5cff)](https://akulav.github.io)
-[![Check](https://img.shields.io/github/actions/workflow/status/Akulav/akulav.github.io/check.yml?branch=main&style=for-the-badge&label=links)](https://github.com/Akulav/akulav.github.io/actions/workflows/check.yml)
+[![Version](https://img.shields.io/github/v/release/Akulav/akulav.github.io?style=for-the-badge&label=version&color=8b5cf6)](CHANGELOG.md)
+[![Commits](https://img.shields.io/github/last-commit/Akulav/akulav.github.io/main?style=for-the-badge&label=updated)](https://github.com/Akulav/akulav.github.io/commits/main)
+[![Build](https://img.shields.io/github/actions/workflow/status/Akulav/akulav.github.io/ci.yml?branch=main&style=for-the-badge&label=build)](https://github.com/Akulav/akulav.github.io/actions/workflows/ci.yml)
 
 ![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -17,6 +19,8 @@ No frameworks. No build step. No trackers. Plain HTML, CSS and JavaScript, publi
 ![License](https://img.shields.io/badge/license-source--available-5c6270?style=flat-square)
 
 ### [🌐 Open the site](https://akulav.github.io)
+
+<sub>Every version is a <a href="https://github.com/Akulav/akulav.github.io/releases">GitHub Release</a> with its source archives (.zip, .tar.gz) and their SHA-256 checksums.</sub>
 
 </div>
 
@@ -82,8 +86,11 @@ Everything is data at the top of [`script.js`](script.js):
 
 ### Publishing
 
-GitHub Pages publishes `main` as is. The [check workflow](.github/workflows/check.yml) runs on every push and weekly:
-it makes sure the script parses, every linked repository exists and every file `index.html` references is present.
+GitHub Pages publishes `main` as is. The [CI workflow](.github/workflows/ci.yml) runs on every push, every pull request
+and weekly: the shared version check, the script parses, every linked repository exists and every file `index.html`
+references is present. Releases are the versioned record of the site: date the changelog section, bump `VERSION`,
+commit `vX.Y.Z: …`, tag `vX.Y.Z` and push the tag ([docs/RELEASING.md](docs/RELEASING.md)). The data format is in
+[docs/API.md](docs/API.md).
 
 ### Icon
 

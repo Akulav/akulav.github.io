@@ -28,7 +28,7 @@ const pinned = [
     title: "Hyve",
     icon: "🐝",
     lang: "Rust",
-    platforms: ALL3,
+    platforms: "Windows · Linux",
     accent: "#f5c451",
     release: true,
     desc: "Run and manage Hytale and Minecraft servers from one place: a desktop app on your PC, the same app as a web panel on your headless server.",
@@ -74,7 +74,7 @@ const more = [
   { repo: "fast-disk-eraser", title: "Fast Disk Eraser", icon: "🧹", lang: "Rust", release: true, desc: "Securely erase files, folders and free disk space at full disk speed, from one random pass to DoD and Schneier." },
   { repo: "iptrail", title: "IPTrail", icon: "🛰️", lang: "Rust", release: true, desc: "Watches your public IP, logs every change and flags VPN, proxy, Tor and abuse-list hits. No accounts, no API keys." },
   { repo: "github-tracker", title: "Akulav Tracker", icon: "📊", lang: "Rust", release: true, desc: "Every GitHub repository you own at a glance: commits, streaks, a contribution calendar, and which repos need you." },
-  { repo: "fleetview", title: "FleetView", icon: "🖧", lang: "Rust", release: true, desc: "Manage a fleet of Windows PCs on your LAN with no cloud and no server: live telemetry, silent installs, PowerShell as admin and visible screen views." },
+  { repo: "fleetview", title: "FleetView", icon: "🖧", lang: "Rust", desc: "Manage a fleet of Windows PCs from a web console you host yourself: live telemetry, silent installs, PowerShell as admin and visible screen views." },
 ];
 
 // ---------- render ----------

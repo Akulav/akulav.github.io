@@ -9,8 +9,12 @@ JavaScript: no framework, no build step, no trackers. GitHub Pages publishes `ma
 - `script.js` — project data (featured + "more on GitHub" lists) and the code that renders the cards and marquee
 - `style.css` — all styling
 - `tools/make-icon.js` — regenerates the site icon
-- `.github/workflows/check.yml` — CI (on push and weekly): `node --check script.js`, and every `repo:` in
-  `script.js` must exist as a public `Akulav/<repo>`. Renaming or making a repo private breaks it.
+- `.github/workflows/ci.yml` — CI (on push, pull requests and weekly): the shared version check, `node --check
+  script.js`, every `repo:` in `script.js` must exist as a public `Akulav/<repo>` (renaming or making a repo private
+  breaks it), and every local file `index.html` references exists.
+- `VERSION`, `CHANGELOG.md`, `.github/workflows/release.yml` — releases are the versioned record of the site:
+  commit `vX.Y.Z: <summary>`, tag `vX.Y.Z`, push the tag (docs/RELEASING.md). Pages still publishes `main` as is.
+- `docs/API.md` — the project data format in `script.js`
 
 ## Run and verify
 

@@ -1,26 +1,42 @@
-# Checks the site on every push and PR: the script parses, every project it links to exists on GitHub, and
-# every local file the page references is in the repository. GitHub Pages publishes the main branch as is.
-
-name: Check site
+# CI: basic checks on every push to main, every pull request and weekly; release.yml runs them again before a release.
+# The site's checks: the script parses, every project it links to exists on GitHub, every local file it references is
+# in the repository. GitHub Pages publishes the main branch as it is; releases are the versioned record of the site.
+# "Version" is the same in every Akulav web-app repository (docs/RELEASING.md); "Checks" is this project's own.
+name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
   schedule:
     - cron: "0 6 * * 1" # weekly: catches a renamed or deleted project
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
-    name: Links and files
+  version:
+    name: Version
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - name: The version file and CHANGELOG.md agree
+        run: bash .github/scripts/version.sh
+
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "24"
       - name: Script parses
