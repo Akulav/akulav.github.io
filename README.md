@@ -18,6 +18,8 @@ No frameworks. No build step. No trackers. Plain HTML, CSS and JavaScript, publi
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![License](https://img.shields.io/badge/license-source--available-5c6270?style=flat-square)
 
+[What's on it](#-whats-on-it) · [Run it locally](#-run-it-locally) · [Docs](#-documentation)
+
 ### [🌐 Open the site](https://akulav.github.io)
 
 <sub>Every version is a <a href="https://github.com/Akulav/akulav.github.io/releases">GitHub Release</a> with its source archives (.zip, .tar.gz) and their SHA-256 checksums.</sub>
@@ -97,6 +99,17 @@ commit `vX.Y.Z: …`, tag `vX.Y.Z` and push the tag ([docs/RELEASING.md](docs/RE
 `node tools/make-icon.js` redraws `assets/icon.svg` and `assets/icon.png` (no dependencies).
 
 </details>
+
+## 📚 Documentation
+
+- [docs/API.md](docs/API.md): the project data in `script.js`, field by field, and what CI checks
+- [docs/RELEASING.md](docs/RELEASING.md): versions, the changelog, and how a tag becomes a GitHub Release with checksums
+- [CLAUDE.md](CLAUDE.md): notes for AI coding assistants working on this repo
+- [CHANGELOG.md](CHANGELOG.md): release history
+
+## 🙏 Credits
+
+- [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), bundled in `assets/fonts` under the SIL Open Font License 1.1
 
 ---
 

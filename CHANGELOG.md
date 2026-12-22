@@ -5,6 +5,13 @@ All notable changes to akulav.github.io are documented here. The format follows
 GitHub Pages publishes `main` as it is; each pushed `vX.Y.Z` tag becomes a GitHub release with this file's section as
 its notes ([docs/RELEASING.md](docs/RELEASING.md)).
 
+## [Unreleased]
+
+### Changed
+
+- The desktop apps are listed for Windows and Linux: their macOS builds have stopped.
+- README: section links, Documentation and Credits, like in every Akulav repository.
+
 ## [1.0.0] - 2026-12-21
 
 The first versioned release of the site.

@@ -7,7 +7,7 @@ const LANG_COLORS = {
   Rust: "#ff7a3d",
 };
 
-const ALL3 = "Windows · Linux · macOS";
+const DESKTOP = "Windows · Linux";
 
 // Desktop apps (`release: true`) ship one file per system that installs and updates itself:
 // the card links straight to the latest release.
@@ -17,7 +17,7 @@ const pinned = [
     title: "Lumen",
     icon: "✨",
     lang: "Rust",
-    platforms: ALL3,
+    platforms: DESKTOP,
     accent: "#ff7a3d",
     release: true,
     desc: "Chat with local AI models on your own computer, in a native Rust window. Sets up llama.cpp for you on any NVIDIA, AMD or Intel GPU, with no Python, no Docker and no cloud, and adds web search, deep research and RAG over your own project folders.",
@@ -39,7 +39,7 @@ const pinned = [
     title: "Akulav Launcher",
     icon: "⛏️",
     lang: "Rust",
-    platforms: ALL3,
+    platforms: DESKTOP,
     accent: "#ff5a5f",
     release: true,
     desc: "A fast, lightweight Minecraft modpack launcher in one native program. Installs mod loaders and Java for you, keeps your saves across pack updates, and updates itself. No spyware, no telemetry, no bloat.",

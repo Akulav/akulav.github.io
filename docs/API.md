@@ -22,7 +22,7 @@ on it. This page documents both: what each field does, how and why.
   title: "Lumen",             // card heading
   icon: "✨",                 // emoji shown on the card
   lang: "Rust",               // main language, shown in the footer
-  platforms: ALL3,            // free text: "Windows · Linux · macOS" (ALL3), "Self-hosted", …
+  platforms: DESKTOP,         // free text: "Windows · Linux" (DESKTOP), "Self-hosted", …
   accent: "#ff7a3d",          // the card's accent colour (CSS colour)
   release: true,              // optional: adds "Download ↓" linking to releases/latest
   desc: "…",                  // one or two sentences
