@@ -19,6 +19,7 @@
   <link rel="preload" href="assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -34,7 +35,7 @@
     <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">a</span>akulav</a>
     <nav aria-label="Sections">
       <a href="#pinned">Featured</a>
-      <a href="#more">More</a>
+      <a href="#projects">All projects</a>
       <a href="#how">How they ship</a>
       <a class="nav-gh" href="https://github.com/akulav" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -53,7 +54,7 @@
       </p>
       <p class="sub reveal">Self-hosted, private-by-default software. Things that run on your own machine and stay there.</p>
       <div class="cta reveal">
-        <a class="btn primary" href="#pinned">See projects</a>
+        <a class="btn primary" href="#projects">See projects</a>
         <a class="btn ghost" href="https://github.com/akulav" target="_blank" rel="noopener">github.com/akulav</a>
       </div>
       <a class="scroll-hint" href="#pinned" aria-label="Scroll to projects"><span></span></a>
@@ -67,12 +68,14 @@
       <div class="grid pinned-grid" id="pinned-grid"></div>
     </section>
 
-    <section id="more" class="section">
+    <section id="projects" class="section">
       <div class="section-head reveal">
-        <span class="kicker">02 — tools</span>
-        <h2>More on GitHub</h2>
+        <span class="kicker">02 — everything</span>
+        <h2>All projects</h2>
       </div>
-      <div class="grid more-grid" id="more-grid"></div>
+      <nav class="category-nav" id="category-nav" aria-label="Project categories"></nav>
+      <div id="catalog"></div>
+      <noscript><p class="sub">The project list needs JavaScript. Everything is also on <a href="https://github.com/akulav">GitHub</a>.</p></noscript>
     </section>
 
     <section id="how" class="section">
@@ -81,7 +84,7 @@
         <h2>Same rules, every app</h2>
       </div>
       <div class="rules">
-        <div class="rule reveal"><span class="glyph" aria-hidden="true">📦</span><b>One file per system</b><p>Windows and Linux. The same file installs the app and later updates it.</p></div>
+        <div class="rule reveal"><span class="glyph" aria-hidden="true">📦</span><b>One file per system</b><p>Windows, and Linux for most. The same file installs the app and later updates it.</p></div>
         <div class="rule reveal"><span class="glyph" aria-hidden="true">📁</span><b>Your folder, only</b><p>You pick the install folder once. The app and everything it saves live there, nowhere else.</p></div>
         <div class="rule reveal"><span class="glyph" aria-hidden="true">🔄</span><b>Updates in one click</b><p>Straight from GitHub releases, checked against SHA-256 before anything is replaced.</p></div>
         <div class="rule reveal"><span class="glyph" aria-hidden="true">🕶️</span><b>No telemetry</b><p>No accounts, no tracking, no cloud AI. What runs on your machine stays on your machine.</p></div>

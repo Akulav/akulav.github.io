@@ -39,14 +39,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
-      - name: Script parses
-        run: node --check script.js
+      - name: Scripts parse
+        run: for f in script.js projects.js tools/*.js; do node --check "$f"; done
+      - name: Project pages match projects.js
+        run: node tools/make-pages.js --check
       - name: Every linked project exists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          repos=$(grep -oE 'repo: "[^"]+"' script.js | cut -d'"' -f2 | sort -u)
+          repos=$(grep -oE 'repo: "[^"]+"' projects.js | cut -d'"' -f2 | sort -u)
           test -n "$repos"
           failed=0
           for r in $repos; do
@@ -61,7 +63,11 @@ jobs:
         run: |
           set -euo pipefail
           failed=0
-          for f in $(grep -oE '(href|src)="[^"#:]+"' index.html | cut -d'"' -f2 | sort -u); do
-            if [ -e "$f" ]; then echo "ok      $f"; else echo "::error::index.html references missing $f"; failed=1; fi
+          for page in index.html projects/*/index.html; do
+            dir=$(dirname "$page")
+            for f in $(grep -oE '(href|src)="[^":]+"' "$page" | cut -d'"' -f2 | cut -d'#' -f1 | sort -u); do
+              if [ ! -e "$dir/$f" ]; then echo "::error::$page references missing $f"; failed=1; fi
+            done
+            echo "checked $page"
           done
           exit $failed

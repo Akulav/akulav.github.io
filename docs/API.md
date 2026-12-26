@@ -1,12 +1,13 @@
 # API reference
 
 akulav.github.io is a static page with no server, no build step and no requests to other sites. Its only "API" is
-the **project data** at the top of `script.js`, which every card on the page is built from, and the **checks** CI runs
+the **project data** in `projects.js`, which every card and project page is built from, and the **checks** CI runs
 on it. This page documents both: what each field does, how and why.
 
 | Interface | Where |
 |---|---|
-| [Project data](#project-data) | `script.js` (`pinned`, `more`, `LANG_COLORS`) |
+| [Project data](#project-data) | `projects.js` (`categories`, `projects`) |
+| [Project pages](#project-pages) | `tools/make-pages.js` → `projects/<repo>/index.html` |
 | [Checks](#checks) | `.github/workflows/ci.yml` |
 | [Releases](#releases) | `.github/workflows/release.yml`, [RELEASING.md](RELEASING.md) |
 
@@ -14,30 +15,35 @@ on it. This page documents both: what each field does, how and why.
 
 ## Project data
 
-### `pinned`: featured projects (large cards)
+### `categories`
+
+```js
+{ id: "files", title: "Files & disks", desc: "…" }   // id: the link on the home page (/#files)
+```
+
+### `projects`
 
 ```js
 {
-  repo: "lumen",              // GitHub repository under Akulav/; the card links to github.com/Akulav/<repo>
-  title: "Lumen",             // card heading
-  icon: "✨",                 // emoji shown on the card
-  lang: "Rust",               // main language, shown in the footer
+  repo: "seepass",            // GitHub repository under Akulav/, and the page's address: /projects/seepass/
+  title: "SeePass",
+  icon: "icon.svg",           // optional: file in assets/projects/<repo>/, "icon.png" when left out
+  category: "privacy",        // a category id
+  featured: true,             // optional: also a large card under Featured work (needs `features`)
+  lang: "Rust",               // main language
   platforms: DESKTOP,         // free text: "Windows · Linux" (DESKTOP), "Self-hosted", …
-  accent: "#ff7a3d",          // the card's accent colour (CSS colour)
+  accent: "#5b7cff",          // the card's and page's accent colour
   release: true,              // optional: adds "Download ↓" linking to releases/latest
-  desc: "…",                  // one or two sentences
-  features: ["…", "…"],       // short feature list (about five)
+  tagline: "…",               // one short sentence: small card and top of the page
+  desc: "…",                  // one or two sentences: large card and page
+  features: ["…"],            // featured projects only: about five short labels
+  shots: [{ file: "a.png", w: 1000, h: 660, alt: "…", caption: "…" }], // optional: in assets/projects/<repo>/
+  sections: [{ title: "…", items: ["…"] }],                            // "What it does" (four)
+  steps: ["…"],               // "Getting started"
+  note: "…",                  // optional: a limit or credit worth knowing
+  data: "…",                  // where the user's data is kept
 }
 ```
-
-### `more`: other projects (small cards)
-
-```js
-{ repo: "tsukimi", title: "Tsukimi", icon: "🌙", lang: "Rust", release: true, desc: "…" }
-```
-
-Same meaning as above, without `platforms`, `accent` or `features`. The accent comes from `LANG_COLORS[lang]`
-(JavaScript, Python, Rust; anything else gets the default violet).
 
 ### Rules
 
@@ -47,7 +53,15 @@ Same meaning as above, without `platforms`, `accent` or `features`. The accent c
 - **The data must stay static text.** Cards are built with `innerHTML` from these strings, which is safe only because
   nothing fetched or typed by a visitor ever goes into them.
 - External links open with `target="_blank" rel="noopener"`.
-- Order in each list is the order on the page.
+- Order in the lists is the order on the page.
+- Screenshots are public: only demo data in them.
+
+## Project pages
+
+`node tools/make-pages.js` writes one plain HTML page per project, `projects/<repo>/index.html`, and removes the pages
+of projects that are gone from the data. The pages are committed, so GitHub Pages still publishes `main` as it is.
+Run it after every change to `projects.js`; don't edit the pages by hand. `--check` changes nothing and fails when a
+page is out of date.
 
 ## Checks
 
@@ -57,9 +71,10 @@ privatised repository is caught even when the site itself didn't change) and bef
 | Check | Why |
 |---|---|
 | `bash .github/scripts/version.sh` | `VERSION` equals the newest `CHANGELOG.md` release (the same check in every Akulav repository) |
-| `node --check script.js` | The script parses; a syntax error would leave the page without cards |
+| `node --check` on every script | A syntax error would leave the page without cards |
+| `node tools/make-pages.js --check` | The committed pages match `projects.js` |
 | Every `repo:` exists as a public `Akulav/<repo>` (`gh api`) | A card must never link to a missing repository |
-| Every local `href`/`src` in `index.html` exists | No broken styles, scripts or images |
+| Every local `href`/`src` in `index.html` and the project pages exists | No broken links, styles, scripts or images |
 
 ## Releases
 

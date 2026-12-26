@@ -7,8 +7,19 @@ its notes ([docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+### Added
+
+- A page for every project, `/projects/<repo>/`: what it does, how to start, where its data is kept, screenshots
+  where there are some, and related projects. Written by `tools/make-pages.js` from `projects.js`.
+- All 13 projects on the home page in five categories, with their real icons.
+- Fast Apps.
+- CI checks that the project pages are up to date and that their local links work.
+
 ### Changed
 
+- Cards open the project's page instead of GitHub.
+- The project data moved from `script.js` to `projects.js`.
+- AkulavBox is described as it is now: a Rust server with Trove and Tick.
 - The desktop apps are listed for Windows and Linux: their macOS builds have stopped.
 - README: section links, Documentation and Credits, like in every Akulav repository.
 

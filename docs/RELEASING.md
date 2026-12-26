@@ -37,4 +37,4 @@ sha256sum -c akulav.github.io-X.Y.Z-SHA256SUMS.txt --ignore-missing
 [`ci.yml`](../.github/workflows/ci.yml) runs on every push to `main` and every pull request, with two jobs:
 
 - **Version**: the same in every repository, `bash .github/scripts/version.sh`.
-- **Checks**: this project's own: `node --check script.js`, every project the page links to exists as a public `Akulav/<repo>`, and every local file `index.html` references exists. It also runs weekly, so a renamed or deleted repository is caught even when the site didn't change.
+- **Checks**: this project's own: the scripts parse, the project pages match `projects.js`, every project exists as a public `Akulav/<repo>`, and every local file the pages reference exists. It also runs weekly, so a renamed or deleted repository is caught even when the site didn't change.

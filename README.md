@@ -35,14 +35,16 @@ No frameworks. No build step. No trackers. Plain HTML, CSS and JavaScript, publi
 <td width="50%" valign="top">
 
 ### ★ Featured work
-Lumen, Hyve, Akulav Launcher, AkulavBox and AutoNode, each with
-its features, platforms and a **Download** button straight to the latest release.
+Lumen, AkulavBox, AutoNode, Fast Apps, Hyve and Akulav Launcher, each with
+its features, platforms and, for the desktop apps, a **Download** button.
 
 </td>
 <td width="50%" valign="top">
 
-### 🧰 More on GitHub
-Tsukimi, SeePass, Fast File Recovery, Fast Disk Eraser, IPTrail, Akulav Tracker and FleetView.
+### 🧰 All projects
+All 13, by category, each with its own page: AI & developer tools (Lumen, Akulav Tracker), self-hosted (AkulavBox,
+AutoNode, FleetView), files & disks (Fast Apps, Fast File Recovery, Fast Disk Eraser), privacy & security (SeePass,
+IPTrail), games & media (Hyve, Akulav Launcher, Tsukimi).
 
 </td>
 </tr>
@@ -80,17 +82,17 @@ licenses in `assets/fonts`) are self-hosted.
 
 ### Adding or changing a project
 
-Everything is data at the top of [`script.js`](script.js):
+Everything is data in [`projects.js`](projects.js), described field by field in [docs/API.md](docs/API.md):
 
-- `pinned`: the large **Featured** cards (title, icon, language, platforms, accent colour, description, five features).
-- `more`: the small cards.
-- `release: true` adds a **Download** button that links to the repository's latest release.
+1. Add the project with its category, and its icon as `assets/projects/<repo>/icon.png`.
+2. Run `node tools/make-pages.js` to write its page in `projects/<repo>/`.
+3. Commit both.
 
 ### Publishing
 
 GitHub Pages publishes `main` as is. The [CI workflow](.github/workflows/ci.yml) runs on every push, every pull request
-and weekly: the shared version check, the script parses, every linked repository exists and every file `index.html`
-references is present. Releases are the versioned record of the site: date the changelog section, bump `VERSION`,
+and weekly: the shared version check, the scripts parse, the project pages are up to date, every linked repository
+exists and every file the pages reference is present. Releases are the versioned record of the site: date the changelog section, bump `VERSION`,
 commit `vX.Y.Z: …`, tag `vX.Y.Z` and push the tag ([docs/RELEASING.md](docs/RELEASING.md)). The data format is in
 [docs/API.md](docs/API.md).
 
@@ -102,7 +104,7 @@ commit `vX.Y.Z: …`, tag `vX.Y.Z` and push the tag ([docs/RELEASING.md](docs/RE
 
 ## 📚 Documentation
 
-- [docs/API.md](docs/API.md): the project data in `script.js`, field by field, and what CI checks
+- [docs/API.md](docs/API.md): the project data in `projects.js`, field by field, and what CI checks
 - [docs/RELEASING.md](docs/RELEASING.md): versions, the changelog, and how a tag becomes a GitHub Release with checksums
 - [CLAUDE.md](CLAUDE.md): notes for AI coding assistants working on this repo
 - [CHANGELOG.md](CHANGELOG.md): release history

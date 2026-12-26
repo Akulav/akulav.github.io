@@ -1,128 +1,64 @@
-// ---------- project data ----------
+// The projects themselves are in projects.js. This script runs on the home page and on every project page, so
+// anything only one of them has is checked first.
 const GH = "https://github.com/Akulav/";
 
-const LANG_COLORS = {
-  JavaScript: "#f7df1e",
-  Python: "#3b8eea",
-  Rust: "#ff7a3d",
-};
-
-const DESKTOP = "Windows · Linux";
-
-// Desktop apps (`release: true`) ship one file per system that installs and updates itself:
-// the card links straight to the latest release.
-const pinned = [
-  {
-    repo: "lumen",
-    title: "Lumen",
-    icon: "✨",
-    lang: "Rust",
-    platforms: DESKTOP,
-    accent: "#ff7a3d",
-    release: true,
-    desc: "Chat with local AI models on your own computer, in a native Rust window. Sets up llama.cpp for you on any NVIDIA, AMD or Intel GPU, with no Python, no Docker and no cloud, and adds web search, deep research and RAG over your own project folders.",
-    features: ["Deep research", "Hybrid RAG (BM25 + vectors)", "Diff cards with undo", "Model manager", "Live tokens/s & VRAM"],
-  },
-  {
-    repo: "hyve",
-    title: "Hyve",
-    icon: "🐝",
-    lang: "Rust",
-    platforms: "Windows · Linux",
-    accent: "#f5c451",
-    release: true,
-    desc: "Run and manage Hytale and Minecraft servers from one place: a desktop app on your PC, the same app as a web panel on your headless server.",
-    features: ["Hytale & Minecraft Java", "1-click updates with backups", "Desktop or headless", "Versions up or down", "Everything in one folder"],
-  },
-  {
-    repo: "akulav-mc-launcher",
-    title: "Akulav Launcher",
-    icon: "⛏️",
-    lang: "Rust",
-    platforms: DESKTOP,
-    accent: "#ff5a5f",
-    release: true,
-    desc: "A fast, lightweight Minecraft modpack launcher in one native program. Installs mod loaders and Java for you, keeps your saves across pack updates, and updates itself. No spyware, no telemetry, no bloat.",
-    features: ["NeoForge, Forge, Fabric, Quilt", "Auto Java runtimes", "Shared libraries & assets", "Works offline", "One-click updates"],
-  },
-  {
-    repo: "akulavbox",
-    title: "AkulavBox",
-    icon: "☁️",
-    lang: "JavaScript",
-    platforms: "Self-hosted",
-    accent: "#00d4ff",
-    desc: "Your own cloud, your own apps. One self-hosted Node.js server with four apps on one account and one storage space: encrypted files and media, documents, budgets and to-dos, plus an AI connector for Claude.",
-    features: ["AES-256 encryption at rest", "Trove, e-Management, Florin & Tick", "AI connector (MCP + OAuth)", "Full backups & 1-click updates", "Multi-user storage quotas"],
-  },
-  {
-    repo: "auto-node",
-    title: "AutoNode",
-    icon: "🚀",
-    lang: "JavaScript",
-    platforms: "Self-hosted · Linux",
-    accent: "#a3e635",
-    desc: "Host Node.js and Rust websites on your own Linux machine from a dashboard on your home network: domains, HTTPS, GitHub deploys, files, logs and live system stats. Plain Node.js, zero dependencies.",
-    features: ["Cloudflare DNS + dynamic IP", "Built-in HTTPS proxy", "GitHub deploys & rollback", "Health checks & limits", "Cookie-free visitor stats"],
-  },
-];
-
-const more = [
-  { repo: "tsukimi", title: "Tsukimi", icon: "🌙", lang: "Rust", release: true, desc: "A fast, native desktop anime player. Finds a working source, starts playback right away and keeps what you download." },
-  { repo: "seepass", title: "SeePass", icon: "🔐", lang: "Rust", release: true, desc: "Your passwords in one encrypted file on your own disk. Argon2id + XChaCha20, no cloud, no accounts, no network." },
-  { repo: "fast-file-recovery", title: "Fast File Recovery", icon: "🧲", lang: "Rust", release: true, desc: "Get deleted files back, fast. Reads the raw disk and never writes a byte to the disk you're saving." },
-  { repo: "fast-disk-eraser", title: "Fast Disk Eraser", icon: "🧹", lang: "Rust", release: true, desc: "Securely erase files, folders and free disk space at full disk speed, from one random pass to DoD and Schneier." },
-  { repo: "iptrail", title: "IPTrail", icon: "🛰️", lang: "Rust", release: true, desc: "Watches your public IP, logs every change and flags VPN, proxy, Tor and abuse-list hits. No accounts, no API keys." },
-  { repo: "github-tracker", title: "Akulav Tracker", icon: "📊", lang: "Rust", release: true, desc: "Every GitHub repository you own at a glance: commits, streaks, a contribution calendar, and which repos need you." },
-  { repo: "fleetview", title: "FleetView", icon: "🖧", lang: "Rust", desc: "Manage a fleet of Windows PCs from a web console you host yourself: live telemetry, silent installs, PowerShell as admin and visible screen views." },
-];
-
-// ---------- render ----------
+// ---------- home page: cards ----------
 const pinnedGrid = document.getElementById("pinned-grid");
-const moreGrid = document.getElementById("more-grid");
+const catalog = document.getElementById("catalog");
 
-pinned.forEach((p, i) => {
-  const el = document.createElement("article");
-  el.className = "card pinned reveal tilt";
-  el.style.setProperty("--accent", p.accent);
-  el.style.transitionDelay = `${i * 90}ms`;
-  el.innerHTML = `
-    <a class="stretched" href="${GH}${p.repo}" target="_blank" rel="noopener" aria-label="${p.title} on GitHub"></a>
-    <div class="top"><span class="icon">${p.icon}</span><span class="pin">★ featured</span></div>
-    <h3>${p.title}</h3>
-    <div class="repo">akulav/${p.repo}</div>
-    <p class="desc">${p.desc}</p>
-    <ul class="features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+const cardFoot = (p) => `
     <div class="card-foot">
       <span class="lang"><i></i>${p.lang}<span class="plat">${p.platforms}</span></span>
-      ${p.release ? `<a class="dl" href="${GH}${p.repo}/releases/latest" target="_blank" rel="noopener">Download ↓</a>` : ""}
-      <span class="view">View repo <span class="arrow">↗</span></span>
+      ${p.release ? `<a class="dl" href="${GH}${p.repo}/releases/latest" target="_blank" rel="noopener" aria-label="Download ${p.title}">Download ↓</a>` : ""}
+      <span class="view" aria-hidden="true"><span class="arrow">→</span></span>
     </div>`;
-  pinnedGrid.appendChild(el);
-});
 
-more.forEach((p, i) => {
+function card(p, kind, i) {
   const el = document.createElement("article");
-  el.className = "card mini reveal tilt";
-  el.style.setProperty("--accent", LANG_COLORS[p.lang] || "#7c5cff");
-  el.style.transitionDelay = `${i * 70}ms`;
-  el.innerHTML = `
-    <a class="stretched" href="${GH}${p.repo}" target="_blank" rel="noopener" aria-label="${p.title} on GitHub"></a>
-    <h3><span class="emoji">${p.icon}</span>${p.title}</h3>
-    <div class="repo">akulav/${p.repo}</div>
-    <p>${p.desc}</p>
-    <div class="card-foot">
-      <span class="lang"><i></i>${p.lang}</span>
-      ${p.release ? `<a class="dl" href="${GH}${p.repo}/releases/latest" target="_blank" rel="noopener">Download ↓</a>` : ""}
-      <span class="view"><span class="arrow">↗</span></span>
-    </div>`;
-  moreGrid.appendChild(el);
-});
+  el.className = `card ${kind} reveal tilt`;
+  el.style.setProperty("--accent", p.accent);
+  el.style.transitionDelay = `${i * 80}ms`;
+  const link = `<a class="stretched" href="projects/${p.repo}/" aria-label="About ${p.title}"></a>`;
+  const icon = `<img class="app-icon" src="${iconOf(p)}" alt="" width="54" height="54">`;
+  el.innerHTML = kind === "pinned"
+    ? `${link}
+    <div class="top">${icon}<span class="pin">★ featured</span></div>
+    <h3>${p.title}</h3>
+    <p class="desc">${p.desc}</p>
+    <ul class="features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>${cardFoot(p)}`
+    : `${link}
+    <h3>${icon}${p.title}</h3>
+    <p>${p.tagline}</p>${cardFoot(p)}`;
+  return el;
+}
+
+if (pinnedGrid && catalog) {
+  projects.filter((p) => p.featured).forEach((p, i) => pinnedGrid.appendChild(card(p, "pinned", i)));
+
+  const jump = document.getElementById("category-nav");
+  categories.forEach((c) => {
+    const list = projects.filter((p) => p.category === c.id);
+    jump.insertAdjacentHTML("beforeend", `<a href="#${c.id}">${c.title}<span>${list.length}</span></a>`);
+
+    const group = document.createElement("section");
+    group.className = "category";
+    group.id = c.id;
+    group.innerHTML = `<div class="category-head reveal"><h3>${c.title}</h3><p>${c.desc}</p></div><div class="grid more-grid"></div>`;
+    list.forEach((p, i) => group.lastElementChild.appendChild(card(p, "mini", i)));
+    catalog.appendChild(group);
+  });
+  // the categories exist only now: honour a link such as /#games
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+// ---------- project page: the project's own colour ----------
+const pageAccent = document.body.dataset.accent;
+if (pageAccent) document.body.style.setProperty("--accent", pageAccent);
 
 // footer marquee + year
 const words = ["self-hosted", "local AI", "privacy first", "Rust", "Python", "JavaScript", "no telemetry", "one file per system", "updates itself"];
 const track = document.getElementById("marquee");
-track.innerHTML = [...words, ...words].map((w) => `<span>${w}</span><span>✦</span>`).join("");
+if (track) track.innerHTML = [...words, ...words].map((w) => `<span>${w}</span><span>✦</span>`).join("");
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---------- scroll reveal ----------
@@ -144,7 +80,8 @@ const phrases = ["local AI tools.", "self-hosted clouds.", "privacy-first apps."
 const typedEl = document.getElementById("typed");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let pi = 0, ci = 0, deleting = false;
-if (reducedMotion) typedEl.textContent = phrases[0];
+if (!typedEl) { /* home page only */ }
+else if (reducedMotion) typedEl.textContent = phrases[0];
 else (function type() {
   const word = phrases[pi];
   typedEl.textContent = word.slice(0, ci);
